@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Aquí se inyectará el título dinámico que definas en cada página -->
+    <title>@ViewData["Title"] - Mi App Limpia</title>
+    <!-- Estilos CSS puros (migración desde Tailwind) -->
+    <link rel="stylesheet" href="~/css/styles.css" />
+    <link rel="stylesheet" href="~/css/styles.css" />
+</head>
+<body class="cuerpo">
+
+    <!-- Menú de navegación simple -->
+    <header class="headerr">
+        <section class="logo">
+            <figure>
+                <img src="~/images/logo-b.png"
+                 alt="logo tienda"/>
+            </figure>
+            <p>BedrockStore</p>
+        </section>
+
+        <nav class="navv">
+            <a href="/" class="enlace">Inicio</a>
+            <a href="/Home/Categoria" class="enlace">Categoria</a>
+            <a href="/Home/" class="enlace">Mis compras</a>
+            <a href="/Home/Ayuda" class="enlace">Ayuda</a>
+            <a href="/Home/Ofertas" class="enlace">Ofertas</a>
+        </nav>
+        <input type="text" id="buscador" class="buscador-caja" placeholder="Buscar productos...">
+        @* <section>
+            <img src="Views/images/icons8-luna-creciente-96.png" alt="icono luna"/>
+            <img src="Views/images/icons8-sun-50.png" alt="icono sol" />
+        </section> *@
+    </header>
+
+    <!-- El contenedor principal de nuestra aplicación -->
+    <main >
+        <!-- El hueco mágico donde se meterá el contenido de nuestras páginas -->
+        @RenderBody()
+    </main>
+
+    <!-- Un pie de página sencillo -->
+    <footer class="pieDePagina">
+        <section class="foter-sec">
+            <div>
+                <figure>
+                    <img src="" alt="logo tienda"/>
+                </figure>
+                <p>BedrockStore</p>
+            </div>
+            <p>Tecnología y estilo de vida de alta gama para quienes buscan la máxima simplicidad.</p>
+        </section>
+        <section class="foter-sec">
+            <h3>Tienda</h3>
+            <a href="/">Electronica</a>
+            <a href="/">Deportivo</a>
+            <a href="/">Hogar</a>
+            <a href="/">Belleza</a>
+
+        </section>
+        <section class="foter-sec">
+            <h3>Soporte</h3>
+            <a href="/">Ayuda al consumidor</a>
+            <a href="/">Contactanos</a>
+            <a href="/">Devoluciones</a>
+            @* <a href="/"></a> *@
+        </section>
+        <section class="foter-sec">
+            <h3>Compañia</h3>
+            <a href="/">Sobre nosotros</a>
+            <a href="/">Politicas de privacidad</a>
+            <a href="/">Terminos y servicios</a>
+        </section>
+    </footer>
+
+</body>
+</html>
