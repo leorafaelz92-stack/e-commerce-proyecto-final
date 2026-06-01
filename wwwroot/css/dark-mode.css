@@ -1,0 +1,409 @@
+/* ===============================================
+   ESTILOS PARA MODO OSCURO
+   =============================================== */
+
+/* Variables para tema oscuro */
+html.dark-mode {
+  --color-back: #1a1a1a;
+  --color-foreground: #f0f0f0;
+  --color-gray-100: #2d2d2d;
+  --color-gray-200: #3d3d3d;
+}
+
+/* Estilos del toggle */
+.theme-toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  border: 2px solid #ffb700;
+  cursor: pointer;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(255, 183, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0)
+  );
+  transition: left 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 183, 0, 0.3);
+}
+
+.theme-toggle:hover::before {
+  left: 100%;
+}
+
+.theme-toggle:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(255, 183, 0, 0.2);
+}
+
+.theme-toggle.dark-mode {
+  background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+  border: 2px solid #1a202c;
+  box-shadow: 0 2px 8px rgba(26, 32, 44, 0.3);
+}
+
+.theme-toggle.dark-mode:hover {
+  box-shadow: 0 4px 12px rgba(26, 32, 44, 0.4);
+}
+
+.theme-icon {
+  width: 28px;
+  height: 28px;
+  max-width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+/* Animación suave de transición */
+html.transitioning,
+html.transitioning * {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease !important;
+}
+
+/* Estilos específicos para modo oscuro */
+html.dark-mode body {
+  background-color: var(--color-back);
+  color: var(--color-foreground);
+}
+
+html.dark-mode .headerr {
+  animation: desvanecerHeaderDark linear both;
+  animation-timeline: scroll();
+  animation-range: 0px 200px;
+}
+
+@keyframes desvanecerHeaderDark {
+  from {
+    background-color: rgba(26, 26, 26, 1);
+    backdrop-filter: blur(0px);
+  }
+  to {
+    background-color: rgba(26, 26, 26, 0.1);
+    backdrop-filter: blur(8px);
+  }
+}
+
+html.dark-mode .enlace {
+  color: var(--color-foreground);
+}
+
+html.dark-mode .enlace:hover {
+  background-color: rgba(0, 102, 204, 0.15);
+}
+
+html.dark-mode .buscador-caja {
+  background-color: var(--color-gray-200);
+  color: var(--color-foreground);
+  border-color: var(--color-gray-200);
+}
+
+html.dark-mode .buscador-caja:focus {
+  background-color: var(--color-gray-100);
+  border-color: #0066cc;
+}
+
+html.dark-mode .buscador-caja::placeholder {
+  color: #999;
+}
+
+html.dark-mode main h1 {
+  color: var(--color-foreground);
+}
+
+html.dark-mode main p {
+  color: #ccc;
+}
+
+html.dark-mode .pieDePagina {
+  background-color: var(--color-gray-100);
+  border-top-color: var(--color-gray-200);
+}
+
+html.dark-mode .foter-sec h3 {
+  color: var(--color-foreground);
+}
+
+html.dark-mode .foter-sec p {
+  color: #aaa;
+}
+
+html.dark-mode .foter-sec a {
+  color: #aaa;
+}
+
+html.dark-mode .foter-sec a:hover {
+  color: #0066cc;
+}
+
+html.dark-mode .contacto-container {
+  background-color: var(--color-gray-100);
+  color: var(--color-foreground);
+  border-left-color: #666;
+}
+
+html.dark-mode .btn-primary {
+  background-color: #0052a3;
+}
+
+html.dark-mode .btn-primary:hover {
+  background-color: #0066cc;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.5);
+}
+
+html.dark-mode .btn-secondary {
+  color: #0066cc;
+  border-color: #0066cc;
+}
+
+html.dark-mode .btn-secondary:hover {
+  background-color: rgba(0, 102, 204, 0.2);
+}
+
+html.dark-mode .hero-image {
+  background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+}
+
+html.dark-mode .hero-badge {
+  background-color: var(--color-gray-100);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .hero-badge strong {
+  color: var(--color-foreground);
+}
+
+html.dark-mode .hero-badge span {
+  color: #999;
+}
+
+html.dark-mode .featured-section {
+  background-color: var(--color-gray-100);
+}
+
+html.dark-mode .featured-title {
+  color: var(--color-foreground);
+}
+
+html.dark-mode .featured-description {
+  color: #ccc;
+}
+
+html.dark-mode .product-card {
+  background-color: var(--color-gray-100);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+html.dark-mode .product-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .product-name {
+  color: var(--color-foreground);
+}
+
+html.dark-mode .product-description {
+  color: #ccc;
+}
+
+html.dark-mode .product-footer {
+  border-top-color: var(--color-gray-200);
+}
+
+html.dark-mode .product-price {
+  color: #0066cc;
+}
+
+html.dark-mode .feature-card {
+  background-color: var(--color-gray-100);
+  border-color: var(--color-gray-200);
+}
+
+html.dark-mode .feature-card:hover {
+  border-color: #0066cc;
+  box-shadow: 0 4px 16px rgba(0, 102, 204, 0.2);
+}
+
+html.dark-mode .feature-title {
+  color: var(--color-foreground);
+}
+
+html.dark-mode .feature-description {
+  color: #ccc;
+}
+
+html.dark-mode .btn-add-cart {
+  background-color: #0052a3;
+}
+
+html.dark-mode .btn-add-cart:hover {
+  background-color: #0066cc;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.4);
+}
+
+/* ===============================================
+   MODO OSCURO - PÁGINA DE PRODUCTOS
+   =============================================== */
+
+html.dark-mode .search-section h1 {
+  color: var(--color-foreground);
+}
+
+html.dark-mode .search-input {
+  background-color: var(--color-gray-100);
+  border-color: var(--color-gray-200);
+  color: var(--color-foreground);
+}
+
+html.dark-mode .search-input:focus {
+  border-color: #0066cc;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.2);
+}
+
+html.dark-mode .search-btn {
+  background-color: #0052a3;
+}
+
+html.dark-mode .search-btn:hover {
+  background-color: #0066cc;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.4);
+}
+
+html.dark-mode .resultados-info {
+  color: #aaa;
+}
+
+html.dark-mode .resultados-info strong {
+  color: #0066cc;
+}
+
+html.dark-mode .product-card {
+  background-color: var(--color-gray-100);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+html.dark-mode .product-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .product-image-container {
+  background-color: var(--color-gray-200);
+}
+
+html.dark-mode .product-image-placeholder {
+  background-color: var(--color-gray-200);
+  color: #666;
+}
+
+html.dark-mode .product-title {
+  color: var(--color-foreground);
+}
+
+html.dark-mode .product-description {
+  color: #ccc;
+}
+
+html.dark-mode .product-footer {
+  border-top-color: var(--color-gray-200);
+}
+
+html.dark-mode .product-price {
+  color: #0066cc;
+}
+
+html.dark-mode .btn-add-to-cart {
+  background-color: #0052a3;
+}
+
+html.dark-mode .btn-add-to-cart:hover {
+  background-color: #0066cc;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.4);
+}
+
+html.dark-mode .no-results {
+  background-color: var(--color-gray-100);
+}
+
+html.dark-mode .no-results-content h2 {
+  color: var(--color-foreground);
+}
+
+html.dark-mode .no-results-content p {
+  color: #ccc;
+}
+
+html.dark-mode .btn-reset {
+  background-color: #0052a3;
+}
+
+html.dark-mode .btn-reset:hover {
+  background-color: #0066cc;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.4);
+}
+
+/* ===============================================
+   RESPONSIVE PARA HEADER CON BUSCADOR Y TEMA
+   =============================================== */
+
+/* En pantallas grandes */
+@media (min-width: 768px) {
+  .theme-toggle-container {
+    margin-left: auto;
+  }
+  
+  .headerr {
+    flex-wrap: nowrap;
+  }
+}
+
+/* En pantallas pequeñas */
+@media (max-width: 768px) {
+  .theme-toggle {
+    padding: 0.5rem 0.6rem;
+  }
+  
+  .theme-icon {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .theme-toggle-container {
+    order: 3;
+    flex-basis: auto;
+  }
+  
+  .buscador-caja {
+    flex: 1;
+    min-width: 150px;
+  }
+}
+

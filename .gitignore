@@ -483,6 +483,11 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
+# TypeScript
+src/**/*.js
+src/**/*.d.ts
+src/**/*.js.map
+
 *.db
 *.mdf
 *.ldf

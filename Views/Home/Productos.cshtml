@@ -1,0 +1,123 @@
+@model List<E_Commerce.Models.Product>
+
+@{
+    ViewData["Title"] = "Productos - BedrockStore";
+    Layout = "_Layout";
+}
+
+<div class="productos-container">
+    <!-- Buscador -->
+    <section class="search-section">
+        <h1>Catálogo de Productos</h1>
+        <form method="get" action="/Home/Productos" class="search-form">
+            <div class="search-input-wrapper">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    name="search" 
+                    class="search-input" 
+                    placeholder="Buscar productos por nombre o descripción..." 
+                    value=""
+                />
+                <button type="submit" class="search-btn">Buscar</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Mostrar resultados -->
+    @if (Model != null && Model.Count > 0)
+    {
+        <section class="resultados-info">
+            <p>Se encontraron <strong>@Model.Count</strong> producto(s)</p>
+        </section>
+
+        <!-- Grid de Productos -->
+        <section class="products-grid">
+            @foreach (var producto in Model)
+            {
+                <article class="product-card">
+                    <!-- Imagen del producto -->
+                    <div class="product-image-container">
+                        <img src="@producto.ImageUrl" alt="@producto.Name" class="product-image">
+                        <div class="product-image-placeholder">
+                            <span>Imagen no disponible</span>
+                        </div>
+                    </div>
+
+                    <!-- Información del producto -->
+                    <div class="product-info">
+                        <!-- Nombre y Rating -->
+                        <div class="product-header">
+                            <h2 class="product-title">@producto.Name</h2>
+                            <div class="product-rating">
+                                <span class="star">★</span>
+                                <span class="rating-value">@producto.Rating.ToString("F1")</span>
+                            </div>
+                        </div>
+
+                        <!-- Descripción -->
+                        <p class="product-description">@producto.Description</p>
+
+                        <!-- Pie de la card: Precio y Botón -->
+                        <div class="product-footer">
+                            <span class="product-price">$@producto.Price.ToString("F0")</span>
+                            <button class="btn-add-to-cart" data-product-id="@producto.Id" data-product-name="@producto.Name">
+                                Añadir al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            }
+        </section>
+    }
+    else
+    {
+        <!-- Mensaje cuando no hay resultados -->
+        <section class="no-results">
+            <div class="no-results-content">
+                <h2>No se encontraron productos</h2>
+                <p>Intenta con otra búsqueda o explora nuestro catálogo completo.</p>
+                <a href="/Home/Productos" class="btn-reset">Ver todos los productos</a>
+            </div>
+        </section>
+    }
+</div>
+
+<script>
+    // Funcionalidad del buscador con Enter - con validación
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const form = document.querySelector('.search-form');
+                    if (form) {
+                        form.submit();
+                    }
+                }
+            });
+        }
+
+        // Funcionalidad del botón "Añadir al Carrito"
+        document.querySelectorAll('.btn-add-to-cart').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productId = this.getAttribute('data-product-id');
+                const productName = this.getAttribute('data-product-name');
+                
+                console.log(`Producto añadido al carrito: ${productName} (ID: ${productId})`);
+                
+                // Mostrar feedback
+                const originalText = this.textContent;
+                this.textContent = '✓ Añadido';
+                this.style.backgroundColor = '#22c55e';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.backgroundColor = '';
+                }, 2000);
+            });
+        });
+    });
+</script>
